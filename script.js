@@ -1,4 +1,4 @@
-const apiKey = "YOUR_API_KEY_HERE";
+const apiKey = "92f120548c550ec7a9baf4e8a135ba89";
 
 const input = document.querySelector(".search input");
 const button = document.querySelector(".search button");
@@ -14,13 +14,17 @@ const feelsLikeEl = document.querySelector(".extra div:nth-child(3) strong");
 
 button.addEventListener("click", () => {
   const city = input.value.trim();
-  if (city) getWeather(city);
+  if (!city) {
+    alert("Please enter a city name");
+    return;
+  }
+  getWeather(city);
 });
 
 async function getWeather(city) {
   try {
     const res = await fetch(
-      `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${f57037225a3909a89e05f9c5745cd125}&units=metric`
+      `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`
     );
 
     if (!res.ok) throw new Error("City not found");
@@ -41,6 +45,5 @@ function updateUI(data) {
   windEl.innerText = `${data.wind.speed} km/h`;
   feelsLikeEl.innerText = `${Math.round(data.main.feels_like)}°C`;
 
-  const today = new Date();
-  dateEl.innerText = today.toDateString();
+  dateEl.innerText = new Date().toDateString();
 }
