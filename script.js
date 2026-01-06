@@ -1,4 +1,4 @@
-const apiKey = "92f120548c550ec7a9baf4e8a135ba89";
+const apiKey = "9f98f87ab6a2c90d8dd9a10f1f1126c8";
 
 const input = document.querySelector(".search input");
 const button = document.querySelector(".search button");
